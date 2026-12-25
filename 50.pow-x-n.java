@@ -10,14 +10,21 @@ class Solution {
         double result = 1.0;
         long N = n ;
         //需要变成long防止负指数
-        while (N > 1) {
-            if (N / 2 != 0) {
+        if(N < 0){
+            N = -N;
+        }
+        while (N > 0) {
+            if (N % 2 == 1) {
                 result *= x;
                 //n为奇数时提取一个x出来
             }
             x *= x;
             N /= 2; 
         }
+        if (n < 0) {
+            return 1.0 / result;
+        }
+        //防止精度不对
         return result;
     }
 }
