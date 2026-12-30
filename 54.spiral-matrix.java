@@ -7,34 +7,44 @@ import java.util.*;
 // @lc code=start
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
-        int m = 0;
-        int n = 0;
         List<Integer> result = new ArrayList<>();
-        HashSet<Integer> seen = new HashSet<>();
-        int v = 1;
-        int h = 1;
 
-        while (!seen.contains(matrix[m][n])) {
-            seen.add(matrix[m][n]);
-            //向右
-            if (n < matrix[0].length) {
-                result.add(matrix[m][n]);
-                n += v*1;
+        int top = 0;
+        int bottom = matrix.length - 1;
+        int left = 0;
+        int right = matrix[0].length - 1;
+
+        while (top <= bottom && left <= right) {
+
+            // 向右
+            for (int i = left; i <= right; i++) {
+                result.add(matrix[top][i]);
             }
+            top++;
+
+            // 向下
+            for (int i = top; i <= bottom; i++) {
+                result.add(matrix[i][right]);
+            }
+            right--;
             
-            //向下
-            if (n == matrix[0].length && m < matrix.length) {
-                result.add(matrix[m][n]);
-                m += h*1;
+            //只剩一行/一列时不能进行后续的这两个操作，所以要先判断
+            //向左
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--) {
+                result.add(matrix[bottom][i]);
             }
-
-            if (m == matrix.length && n == matrix[0].length) {
-                v = -1;
+            bottom--;
+            }           
+            //向上
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--) {
+                    result.add(matrix[i][left]);
+                }
             }
-            if (v == -1 && n == 0) {
-                h = -1;
-            }
+            left++;
         }
+
         return result;
     }
 }
